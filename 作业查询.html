@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>六年级（2）班学生作业查询</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "微软雅黑", "苹方", sans-serif;
+        }
+        body {
+            background-color: #f5f7fa;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .query-box {
+            width: 100%;
+            max-width: 420px;
+            background: #ffffff;
+            padding: 35px 25px;
+            border-radius: 18px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.09);
+        }
+        .title {
+            font-size: 22px;
+            color: #222;
+            text-align: center;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        .input-wrap {
+            margin-bottom: 28px;
+        }
+        #nameInput {
+            width: 100%;
+            height: 50px;
+            padding: 0 18px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 17px;
+            color: #333;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        #nameInput::placeholder {
+            color: #9ca3af;
+        }
+        #nameInput:focus {
+            border-color: #2563eb;
+        }
+        #queryBtn {
+            width: 100%;
+            height: 50px;
+            background-color: #2563eb;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        #queryBtn:hover {
+            background-color: #1d4ed8;
+        }
+        .result {
+            margin-top: 28px;
+            padding: 16px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 17px;
+            font-weight: 500;
+            display: none;
+        }
+        .result.success {
+            display: block;
+            background-color: #f0fdf4;
+            color: #16a34a;
+            border: 1px solid #bbf7d0;
+        }
+        .result.error {
+            display: block;
+            background-color: #fef2f2;
+            color: #dc2626;
+            border: 1px solid #fecdd3;
+        }
+        .tip {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 13px;
+            color: #9ca3af;
+        }
+    </style>
+</head>
+<body>
+    <div class="query-box">
+        <h2 class="title">六年级（2）班学生作业查询</h2>
+        <div class="input-wrap">
+            <input type="text" id="nameInput" placeholder="请输入学生全名查询">
+        </div>
+        <button id="queryBtn">点击查询</button>
+        <div class="result" id="resultBox"></div>
+        <p class="tip">温馨提示：必须输入完整姓名才能查询</p >
+    </div>
+
+    <script>
+        // 在这里只放【需要带回作业的25人名单】
+        const studentList = [
+            "肖鸣成", "马明毅", "高欣冉", "杨博森", "杨景涵",
+            "杨明紫", "刘隋墨", "施韩乐", "李梓萱", "魏欣妍",
+            "董思辰", "秦梓航", "王子怡", "王依明", "尹俊熙",
+            "杨俊熙", "张恒越", "黄靖茹", "李子旭", "张昊宇",
+            "袁子辰", "杨智麟", "李佳欣", "秦淑函", "彭子璇"
+        ];
+
+        const nameInput = document.getElementById('nameInput');
+        const queryBtn = document.getElementById('queryBtn');
+        const resultBox = document.getElementById('resultBox');
+
+        function checkStudentName() {
+            const inputValue = nameInput.value.trim();
+            resultBox.className = 'result';
+
+            if (!inputValue) {
+                resultBox.className = 'result error';
+                resultBox.innerText = '请输入学生姓名！';
+                return;
+            }
+
+            // 【关键修改：现在是 精准匹配，必须名字一模一样才算】
+            const isMatch = studentList.includes(inputValue);
+
+            if (isMatch) {
+                resultBox.className = 'result success';
+                resultBox.innerText = '需将寒假作业带回学校，准备检查！';
+            } else {
+                resultBox.className = 'result error';
+                resultBox.innerText = '本次无需带回寒假作业，自行保管即可';
+            }
+        }
+
+        queryBtn.addEventListener('click', checkStudentName);
+        nameInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') checkStudentName();
+        });
+    </script>
+</body>
+</html>
